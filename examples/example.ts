@@ -1,6 +1,6 @@
 #!/usr/bin/env ts-node
 
-import { Queue, Plugins, Scheduler, Worker } from "../src";
+import { Queue, Plugins, Scheduler, Worker } from "../src/index";
 /* In your projects:
 import { Queue, Plugins, Scheduler, Worker } from "node-resque";
 */
@@ -13,7 +13,7 @@ async function boot() {
   const connectionDetails = {
     pkg: "ioredis",
     host: "127.0.0.1",
-    password: null,
+    password: null as string,
     port: 6379,
     database: 0,
     // namespace: 'resque',
@@ -33,7 +33,7 @@ async function boot() {
       pluginOptions: {
         JobLock: {},
       },
-      perform: async (a, b) => {
+      perform: async (a: number, b: number) => {
         await new Promise((resolve) => {
           setTimeout(resolve, 1000);
         });
@@ -45,7 +45,7 @@ async function boot() {
       },
     },
     subtract: {
-      perform: (a, b) => {
+      perform: async (a: number, b: number) => {
         jobsToComplete--;
         tryShutdown();
 
